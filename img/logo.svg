@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="150 150 1040 1200" width="1040" height="1200">
+  <path fill="#f2f4f6" d="M670 150l520 300-520 300-520-300z"/>
+  <path fill="#c8cdd4" d="M150 450l520 300v600l-520-300z"/>
+  <path fill="#e2e6eb" d="M1190 450L670 750v600l520-300z"/>
+  <g fill="#7e848d">
+    <path transform="matrix(54.2 31.3 0 61.8 275 606)" d="M1 0h3v1h-3zM0 1h1v2h-1zM4 1h1v2h-1zM1 3h3v1h-3zM0 4h1v2h-1zM4 4h1v2h-1zM1 6h3v1h-3z"/>
+    <path transform="matrix(22.15 -12.8 0 44.8 722 863)" d="M0 0h3v1h-2v2h2v1h-2v2h2v1h-3zM3 1h1v2h-1zM3 4h1v2h-1zM5 0h3v1h-1v5h1v1h-3v-1h1v-5h-1zM9 0h5v1h-2v6h-1v-6h-2zM16 0h3v1h-3zM15 1h1v2h-1zM16 3h2v1h-2zM18 4h1v2h-1zM15 6h3v1h-3z"/>
+  </g>
+</svg>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8Bits Game Studio</title>
+<meta name="description" content="Estúdio brasileiro de jogos. Conheça o Muninn, jogo da memória nórdico para Android, e a Dekka, em desenvolvimento.">
+<meta property="og:title" content="8Bits Game Studio">
+<meta property="og:description" content="Conheça o Muninn, já na Google Play, e a Dekka, em desenvolvimento.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Jersey+10&display=swap">
+<style>
+:root{color-scheme:light;--ink:#23272e;--soft:#565d68;--gold:#f5b83d;--red:#a5132f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+img,svg{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,ul{margin:0}
+h1,h2{font-family:"Jersey 10",ui-monospace,monospace;font-weight:400;line-height:.9;text-wrap:balance}
+h1{font-size:clamp(68px,9.5vw,124px)}
+h2{font-size:clamp(56px,7vw,88px)}
+h3{font-size:18px;line-height:1.4}
+p{max-width:58ch;text-wrap:pretty}
+a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.band{padding:clamp(56px,8vw,112px) max(5vw,20px)}
+.wrap{max-width:1200px;margin-inline:auto}
+
+header{padding:14px max(5vw,20px)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.home{display:flex;align-items:center;min-height:44px}
+nav{display:flex;gap:clamp(16px,3vw,32px)}
+nav a{display:flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}
+nav a:hover{text-decoration:underline;text-underline-offset:6px}
+
+.hero{padding-block:clamp(16px,2vw,32px) clamp(48px,6vw,80px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p{margin-top:22px;font-size:20px;color:var(--soft);max-width:36ch}
+.hero svg{width:100%}
+.btn{display:inline-flex;align-items:center;min-height:52px;margin-top:32px;padding:10px 26px;font-weight:600;font-size:18px;text-decoration:none;background:var(--ink);color:#fff;box-shadow:0 6px 0 #9aa1ab}
+.btn:hover{transform:translateY(2px);box-shadow:0 4px 0 #9aa1ab}
+.btn:active{transform:translateY(6px);box-shadow:none}
+.hop{animation:hop 2.4s steps(4,jump-none) infinite alternate}
+@keyframes hop{0%,55%{transform:translateY(0)}100%{transform:translateY(-60px)}}
+
+.muninn{background:#0e0c0b;color:#f4eee4}
+.muninn .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,88px);align-items:center}
+.muninn img{width:100%;max-width:400px;margin-inline:auto;border:3px solid #d89f35;border-radius:28px}
+.muninn h2{color:var(--gold)}
+.muninn .lead{margin-top:18px;font-size:20px}
+.modes{list-style:none;padding:0;margin-top:32px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 32px}
+.modes p,.facts{color:#c9bfb0}
+.facts{margin-top:28px}
+.muninn .btn{background:var(--gold);color:#1c1204;box-shadow:0 6px 0 #8f5c0e}
+.muninn .btn:hover{box-shadow:0 4px 0 #8f5c0e}
+.muninn .btn:active{box-shadow:none}
+
+.dekka{color:#fff;background:linear-gradient(to top right,#98102a 25%,transparent 25% 75%,#98102a 75%) 0 0/80px 128px,linear-gradient(to top left,#98102a 25%,transparent 25% 75%,#98102a 75%) 0 0/80px 128px var(--red)}
+.dekka img{width:100%;border:4px solid #f0c04a}
+.dekka .text{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px clamp(32px,6vw,88px);align-items:center;margin-top:36px}
+.dekka p{font-size:20px}
+.status{display:inline-block;margin-top:14px;padding:6px 14px;background:#f0c04a;color:#3a0610;font-weight:600;font-size:18px}
+
+.studio .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px clamp(32px,6vw,88px)}
+.studio p+p{margin-top:16px}
+.studio p{font-size:19px}
+
+footer{background:var(--ink);color:#fff;padding:28px max(5vw,20px)}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px}
+footer a{display:flex;align-items:center;min-height:44px}
+
+@media(max-width:760px){
+  .hero .wrap,.muninn .wrap,.dekka .text,.studio .wrap{grid-template-columns:minmax(0,1fr)}
+  .hero svg{max-width:460px;margin-inline:auto}
+  .muninn img{max-width:300px}
+}
+@media(max-width:440px){.modes{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hop{animation:none}.btn,.btn:hover,.btn:active{transform:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="home" href="#inicio" aria-label="8Bits Game Studio, início"><img src="img/logo.svg" width="42" height="48" alt=""></a>
+    <nav aria-label="Principal"><a href="#jogos">Jogos</a><a href="#estudio">Estúdio</a></nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="band hero">
+    <div class="wrap">
+      <div>
+        <h1>8Bits Game Studio</h1>
+        <p>Um estúdio brasileiro de jogos. O Muninn já está na Google Play, e a Dekka vem aí.</p>
+        <a class="btn" href="#jogos">Conheça os jogos</a>
+      </div>
+      <svg viewBox="-260 -90 1730 1680" role="img" aria-label="Cubo da 8Bits cercado por cubos dourados, vermelhos e azuis">
+        <defs>
+          <g id="gold"><path fill="#ffd568" d="M0 0l130 75L0 150-130 75z"/><path fill="#c47c12" d="M-130 75L0 150v150l-130-75z"/><path fill="#f0ad2c" d="M130 75L0 150v150l130-75z"/></g>
+          <g id="red"><path fill="#ee5a72" d="M0 0l130 75L0 150-130 75z"/><path fill="#8e1029" d="M-130 75L0 150v150l-130-75z"/><path fill="#c81d3c" d="M130 75L0 150v150l130-75z"/></g>
+          <g id="blue"><path fill="#7cc6ff" d="M0 0l130 75L0 150-130 75z"/><path fill="#1c5fae" d="M-130 75L0 150v150l-130-75z"/><path fill="#2f8fe8" d="M130 75L0 150v150l130-75z"/></g>
+        </defs>
+        <path fill="#e9ebee" d="M150 1050l520 300-390 225-520-300z"/>
+        <use href="#blue" x="20" y="975"/>
+        <image href="img/logo.svg" x="150" y="150" width="1040" height="1200"/>
+        <use href="#red" x="410" y="150"/>
+        <use href="#blue" x="800" y="225"/>
+        <g class="hop"><use href="#gold" x="670" y="0"/></g>
+        <use href="#red" x="1320" y="975"/>
+        <use href="#gold" x="1320" y="825"/>
+        <use href="#gold" x="410" y="1200"/>
+        <use href="#blue" x="930" y="1200"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="band muninn" id="jogos">
+    <div class="wrap">
+      <img src="img/muninn.webp" width="782" height="1548" alt="Tela de abertura do Muninn: um corvo de olhos azuis e adornos dourados pousado sobre o nome do jogo">
+      <div>
+        <h2>Muninn</h2>
+        <p class="lead">Na mitologia nórdica, Muninn é o corvo da memória de Odin. Aqui, a memória testada é a sua: vire as cartas, encontre os pares e emende acertos para fazer combos.</p>
+        <ul class="modes">
+          <li><h3>Clássico</h3><p>Sem pressa, para bater o seu recorde de jogadas.</p></li>
+          <li><h3>Time Attack</h3><p>Contra o relógio. Cada par dá mais tempo.</p></li>
+          <li><h3>Versus Local</h3><p>Dois jogadores no mesmo aparelho.</p></li>
+          <li><h3>Versus PC</h3><p>Você contra o computador.</p></li>
+        </ul>
+        <p class="facts">Três níveis, quatro cenários e 15 cartas ilustradas. Sem anúncios, sem compras dentro do jogo e 100% offline.</p>
+        <a class="btn" href="https://play.google.com/store/apps/details?id=com.oitobits.muninn&amp;hl=pt_BR" target="_blank" rel="noopener">Ver na Google Play</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band dekka" id="dekka">
+    <div class="wrap">
+      <img src="img/dekka.webp" width="1600" height="900" loading="lazy" alt="Tela de abertura da Dekka: uma coringa sorridente com uma carta na mão, entre castelos feitos de cartas">
+      <div class="text">
+        <div><h2>Dekka</h2><span class="status">Em desenvolvimento</span></div>
+        <p>Castelos de cartas, guizos e uma coringa com um ás na manga. A Dekka ainda está sendo feita, e as novidades vão aparecer aqui.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band studio" id="estudio">
+    <div class="wrap">
+      <h2>O estúdio</h2>
+      <div>
+        <p>A 8Bits Game Studio cria jogos com personagem e mundo próprios. O Muninn saiu da mitologia nórdica; a Dekka, de um reino feito de baralho.</p>
+        <p>O pixel do nosso nome virou cubo no logo. É dele que a gente parte: peças simples, bem encaixadas.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 8Bits Game Studio</span>
+    <a href="https://play.google.com/store/apps/details?id=com.oitobits.muninn&amp;hl=pt_BR" target="_blank" rel="noopener">Muninn na Google Play</a>
+  </div>
+</footer>
+
+</body>
+</html>
